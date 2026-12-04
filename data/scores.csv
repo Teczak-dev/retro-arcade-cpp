@@ -1,0 +1,5 @@
+game;played;wins;best_score;last_score
+tic_tac_toe;12;8;8;1
+minesweeper;6;4;42;58
+battleships;5;3;3;0
+mastermind;9;7;4;6

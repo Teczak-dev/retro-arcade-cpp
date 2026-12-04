@@ -1,5 +1,6 @@
 #include "MenuManager.hpp"
 #include "MainMenu.hpp"
+#include "ScoreManager.hpp"
 #include "raylib.h"
 
 MenuManager::MenuManager() : currentState(STATE_MENU) {}
@@ -19,7 +20,8 @@ void MenuManager::updateMenu(MainMenu &instanceMainMenu) {
     setCurrentState(STATE_MENU);
 }
 
-void MenuManager::displayMenu(MainMenu &instanceMainMenu) const {
+void MenuManager::displayMenu(MainMenu &instanceMainMenu,
+                              ScoreManager &instanceScoreManager) const {
   // display xD
   if (currentState == STATE_MENU)
     instanceMainMenu.Draw();
@@ -31,6 +33,7 @@ void MenuManager::displayMenu(MainMenu &instanceMainMenu) const {
     DrawText("BATTLESHIPS", 10, 30, 10, WHITE);
   else if (currentState == STATE_MASTERMIND)
     DrawText("MASTERMIND", 10, 30, 10, WHITE);
-  else if (currentState == STATE_SCORES)
-    DrawText("SCORES", 10, 30, 10, WHITE);
+  else if (currentState == STATE_SCORES) {
+    instanceScoreManager.DrawTable();
+  }
 }

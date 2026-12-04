@@ -1,6 +1,7 @@
 #pragma once
 
 class MainMenu;
+class ScoreManager;
 
 enum GameState {
   STATE_MENU,
@@ -19,7 +20,8 @@ public:
   GameState getCurrentState() const;
   void setCurrentState(GameState state);
   void updateMenu(MainMenu &instanceMainMenu);
-  void displayMenu(MainMenu &instanceMainMenu) const;
+  void displayMenu(MainMenu &instanceMainMenu,
+                   ScoreManager &instanceScoreManager) const;
 
 private:
   GameState currentState;

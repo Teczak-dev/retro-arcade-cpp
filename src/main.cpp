@@ -1,5 +1,6 @@
 #include "MainMenu.hpp"
 #include "MenuManager.hpp"
+#include "ScoreManager.hpp"
 #include "raylib.h"
 #include <string>
 
@@ -13,6 +14,7 @@ int main() {
   Vector2 mousePosition = GetMousePosition();
   SetTargetFPS(60);
   MenuManager menuManager;
+  ScoreManager scoreManager;
   MainMenu mainMenu;
 
   while (!WindowShouldClose()) {
@@ -32,8 +34,8 @@ int main() {
     BeginDrawing();
     ClearBackground(BLACK);
 
-    menuManager.displayMenu(mainMenu);
-    if (DEBUGMODE)
+    menuManager.displayMenu(mainMenu, scoreManager);
+    if (DEBUGMODE && menuManager.getCurrentState() != STATE_SCORES)
       DrawText(mousePosText.c_str(), 10, 10, 20, LIGHTGRAY);
 
     EndDrawing();

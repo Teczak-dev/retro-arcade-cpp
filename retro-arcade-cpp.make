@@ -155,10 +155,12 @@ OBJECTS :=
 GENERATED += $(OBJDIR)/MainMenu.o
 GENERATED += $(OBJDIR)/MenuManager.o
 GENERATED += $(OBJDIR)/Methods.o
+GENERATED += $(OBJDIR)/ScoreManager.o
 GENERATED += $(OBJDIR)/main.o
 OBJECTS += $(OBJDIR)/MainMenu.o
 OBJECTS += $(OBJDIR)/MenuManager.o
 OBJECTS += $(OBJDIR)/Methods.o
+OBJECTS += $(OBJDIR)/ScoreManager.o
 OBJECTS += $(OBJDIR)/main.o
 
 # Rules
@@ -230,6 +232,9 @@ $(OBJDIR)/MenuManager.o: src/MenuManager.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/Methods.o: src/Methods.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/ScoreManager.o: src/ScoreManager.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/main.o: src/main.cpp

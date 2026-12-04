@@ -152,7 +152,13 @@ endif
 GENERATED :=
 OBJECTS :=
 
+GENERATED += $(OBJDIR)/MainMenu.o
+GENERATED += $(OBJDIR)/MenuManager.o
+GENERATED += $(OBJDIR)/Methods.o
 GENERATED += $(OBJDIR)/main.o
+OBJECTS += $(OBJDIR)/MainMenu.o
+OBJECTS += $(OBJDIR)/MenuManager.o
+OBJECTS += $(OBJDIR)/Methods.o
 OBJECTS += $(OBJDIR)/main.o
 
 # Rules
@@ -217,6 +223,15 @@ endif
 # File Rules
 # #############################################
 
+$(OBJDIR)/MainMenu.o: src/MainMenu.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/MenuManager.o: src/MenuManager.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
+$(OBJDIR)/Methods.o: src/Methods.cpp
+	@echo "$(notdir $<)"
+	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"
 $(OBJDIR)/main.o: src/main.cpp
 	@echo "$(notdir $<)"
 	$(SILENT) $(CXX) $(ALL_CXXFLAGS) $(FORCE_INCLUDE) -o "$@" -MF "$(@:%.o=%.d)" -c "$<"

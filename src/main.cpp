@@ -1,22 +1,40 @@
+#include "MainMenu.hpp"
+#include "MenuManager.hpp"
 #include "raylib.h"
+#include <string>
+
+const bool DEBUGMODE = true;
 
 int main() {
-  const int screenWidth = 800;
-  const int screenHeight = 450;
+  const int screenWidth = 1280;
+  const int screenHeight = 720;
 
   InitWindow(screenWidth, screenHeight, "retro arcade");
-
+  Vector2 mousePosition = GetMousePosition();
   SetTargetFPS(60);
+  MenuManager menuManager;
+  MainMenu mainMenu;
 
   while (!WindowShouldClose()) {
     // UPDATE
     // float deltaTime = GetFrameTime();
+    //
 
+    menuManager.updateMenu(mainMenu);
+
+    std::string mousePosText;
+    if (DEBUGMODE) {
+      mousePosition = GetMousePosition();
+      mousePosText = "Mouse Position: " + std::to_string(mousePosition.x) +
+                     ", " + std::to_string(mousePosition.y);
+    }
     // DRAW
     BeginDrawing();
-
     ClearBackground(BLACK);
-    DrawText("Welcome to the Retro Arcade!", 230, 200, 20, LIGHTGRAY);
+
+    menuManager.displayMenu(mainMenu);
+    if (DEBUGMODE)
+      DrawText(mousePosText.c_str(), 10, 10, 20, LIGHTGRAY);
 
     EndDrawing();
   }

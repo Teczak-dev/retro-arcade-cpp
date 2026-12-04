@@ -140,7 +140,7 @@ void ScoreManager::DrawTable() {
     }
 
     for (size_t i = 0; i < stats.size(); ++i) {
-      int y = startY + (i + 1) * rowH;
+      int y = startY + static_cast<int>(i + 1) * rowH;
       std::string rowData[5] = {
           stats[i].displayName, std::to_string(stats[i].played),
           std::to_string(stats[i].wins), std::to_string(stats[i].bestScore),

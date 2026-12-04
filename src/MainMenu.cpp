@@ -6,9 +6,9 @@
 
 MainMenu::MainMenu() {
   for (auto &btn : menuButtons) {
-    btn.bounds.x = GetCenteredTextX(btn.label, 20) - 10;
-    btn.bounds.width = MeasureText(btn.label.c_str(), 20) +
-                       20; // text length + 20px of padding
+    btn.bounds.x = static_cast<float>(GetCenteredTextX(btn.label, 20) - 10);
+    btn.bounds.width = static_cast<float>(MeasureText(btn.label.c_str(), 20) +
+                                          20); // text length + 20px of padding
   }
 }
 MainMenu::~MainMenu() {}
@@ -33,11 +33,11 @@ void MainMenu::Draw() {
     if (CheckCollisionPointRec(GetMousePosition(), btn.bounds)) {
       DrawRectangleRec(btn.bounds, LIGHTGRAY);
       DrawText(btn.label.c_str(), GetCenteredTextX(btn.label, 20),
-               btn.bounds.y + 5, 20, WHITE);
+               static_cast<int>(btn.bounds.y) + 5, 20, WHITE);
     } else {
       DrawRectangleRec(btn.bounds, GRAY);
       DrawText(btn.label.c_str(), GetCenteredTextX(btn.label, 20),
-               btn.bounds.y + 5, 20, WHITE);
+               static_cast<int>(btn.bounds.y) + 5, 20, WHITE);
     }
   }
 }

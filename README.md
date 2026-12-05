@@ -22,27 +22,36 @@ Developed as an individual final project for the **Programming I** course (Compu
 
 ## Project Structure
 
-    retro-arcade-cpp/
-    ├── build/                        # Premake5 configuration and binaries
-    ├── data/                         # Persistent application data (scores.csv)
-    ├── docs/                         # Project documentation (PDF)
-    ├── include/                      # Header files (.hpp)
-    ├── src/                          # Source files (.cpp)
-    ├── build.sh                      # macOS build script (Premake5 + Make)
-    ├── run.sh                        # macOS build & run script
-    ├── build-MinGW-W64.bat           # Windows MinGW-w64 Makefile generator
-    ├── build-VisualStudio2022.bat    # Windows Visual Studio 2022 solution generator
-    ├── build-VisualStudio2026.bat    # Windows Visual Studio 2026 solution generator
-    ├── raylib.make                   # Generated Makefile for raylib
-    ├── retro-arcade-cpp.make         # Generated Makefile for the main project
-    └── README.md
+```
+retro-arcade-cpp/
+├── build/                        # Premake5 configuration and binaries
+├── data/                         # Persistent application data (scores.csv)
+├── docs/                         # Project documentation (PDF) and development notes (notes.md)
+├── include/                      # Header files (.hpp)
+├── src/                          # Source files (.cpp)
+├── build.sh                      # macOS build script (Premake5 + Make)
+├── run.sh                        # macOS build & run script
+├── build-MinGW-W64.bat           # Windows MinGW-w64 Makefile generator
+├── build-VisualStudio2022.bat    # Windows Visual Studio 2022 solution generator
+├── build-VisualStudio2026.bat    # Windows Visual Studio 2026 solution generator
+├── raylib.make                   # Generated Makefile for raylib
+├── retro-arcade-cpp.make         # Generated Makefile for the main project
+└── README.md
+```
+
+## Documentation
+
+- **Project Documentation:** Available in the [`docs/`](./docs/) directory _(final university project report in PDF format, written in Polish)_.
+- **Development Notes:** Technical notes and cross-platform troubleshooting logs are maintained in [`docs/notes.md`](./docs/notes.md) _(written in Polish)_.
 
 ## Getting Started (Build & Run)
 
 ### 1. Clone the repository
 
-    git clone https://github.com/Teczak-dev/retro-arcade-cpp.git
-    cd retro-arcade-cpp
+```
+git clone https://github.com/Teczak-dev/retro-arcade-cpp.git
+cd retro-arcade-cpp
+```
 
 > **Note:** Make sure the working directory is set to the **root repository folder** (`retro-arcade-cpp/`) when running the binary so that the application can properly locate and update `data/scores.csv`.
 
@@ -50,15 +59,19 @@ Developed as an individual final project for the **Programming I** course (Compu
 
 The repository includes helper shell scripts (`build.sh` and `run.sh`) that automatically generate Makefiles via Premake5 and compile the project for Apple Silicon (`debug_arm64`).
 
-1.  **Grant execution permissions (first time only):**
+1. **Grant execution permissions (first time only):**
 
-    chmod +x build.sh run.sh
+   ```
+   chmod +x build.sh run.sh
+   ```
 
-2.  **Build and run the application:**
+2. **Build and run the application:**
 
-        ./run.sh
+   ```
+   ./run.sh
+   ```
 
-    _(If you only want to compile without launching the binary, run `./build.sh` — the executable will be placed in `bin/Debug/retro-arcade-cpp`)._
+   _(If you only want to compile without launching the binary, run `./build.sh` - the executable will be placed in `bin/Debug/retro-arcade-cpp`)._
 
 ### 3. Windows (Visual Studio / MinGW-w64)
 
@@ -71,7 +84,6 @@ The repository includes batch scripts in the root directory to generate project 
 
 2. **Configure Working Directory in Visual Studio:**
    - Open the generated `.sln` file in Visual Studio.
-   - Right-click the project in **Solution Explorer** -> **Properties** -> **Debugging** -> set **Working Directory** to `$(SolutionDir)` (the root folder containing `data/`).
 
 3. **Build and run:**
    - Select `Debug` or `Release` configuration (`x64`) and press `F5` (or `Ctrl + F5`).
@@ -80,11 +92,13 @@ The repository includes batch scripts in the root directory to generate project 
 
 Statistics are saved in a semicolon-separated (`;`) text file:
 
-    game;played;wins;best_score;last_score
-    tic_tac_toe;0;0;0;0
-    minesweeper;0;0;0;0
-    battleships;0;0;0;0
-    mastermind;0;0;0;0
+```
+game;played;wins;best_score;last_score
+tic_tac_toe;0;0;0;0
+minesweeper;0;0;0;0
+battleships;0;0;0;0
+mastermind;0;0;0;0
+```
 
 - `played` - total number of finished games
 - `wins` - total number of victories
@@ -93,5 +107,6 @@ Statistics are saved in a semicolon-separated (`;`) text file:
 
 ## Author
 
-[**Mikołaj Sobczak**](https://github.com/Teczak-dev)  
+[**Mikołaj Sobczak**](https://github.com/Teczak-dev)
+
 Silesian University of Technology - Faculty of Applied Mathematics, Computer Science (2026/2027)

@@ -25,8 +25,8 @@ void MainMenu::Update(MenuManager &instanceMenuManager) {
 }
 
 void MainMenu::Draw() {
-  DrawText(text[0].c_str(), GetCenteredTextX(text[0], 20), 100, 20, LIGHTGRAY);
-  DrawText(text[1].c_str(), GetCenteredTextX(text[1], 20), 125, 20, LIGHTGRAY);
+  DrawText(text[0].c_str(), GetCenteredTextX(text[0], 50), 70, 50, WHITE);
+  DrawText(text[1].c_str(), GetCenteredTextX(text[1], 50), 160, 50, WHITE);
 
   // Draw Menu Buttons
   for (const auto &btn : menuButtons) {

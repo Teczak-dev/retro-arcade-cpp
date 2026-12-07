@@ -8,10 +8,16 @@ Developed as an individual final project for the **Programming I** course (Compu
 
 - **Main Menu & State Machine (`MenuManager`)** - smooth navigation between games and the statistics view (press `TAB` to return to the menu).
 - **Persistent Statistics (`ScoreManager`)** - reads and writes game statistics to `data/scores.csv`, including input validation, error handling, and automatic default file creation if missing.
-- **Tic Tac Toe (`STATE_TIC_TAC_TOE`)** - local 1v1 and 1vCPU modes with configurable board size (`3x3` / `5x5`) _(in progress)_.
+- **Tic Tac Toe (`STATE_TIC_TAC_TOE`)** - local 1v1 and 1vCPU modes with configurable board size (`3x3` / `5x5`) _(completed)_.
 - **Minesweeper (`STATE_MINESWEEPER`)** - safe first-click mine generation, neighbor counting, and flood-fill reveal _(planned)_.
 - **Battleships (`STATE_BATTLESHIPS`)** - 1v1 (with turn-transition screen) and 1vBot modes with adjacent-cell hunting strategy _(planned)_.
 - **Mastermind (`STATE_MASTERMIND`)** - secret color-code deduction with exact and partial match evaluation _(planned)_.
+
+## Screenshots
+
+|                  Main Menu                   |             Tic Tac Toe (3x3 / 5x5)              |
+| :------------------------------------------: | :----------------------------------------------: |
+| ![Main Menu](docs/screenshots/main_menu.png) | ![Tic Tac Toe](docs/screenshots/tic_tac_toe.png) |
 
 ## Requirements
 
@@ -43,6 +49,7 @@ retro-arcade-cpp/
 
 - **Project Documentation:** Available in the [`docs/`](./docs/) directory _(final university project report in PDF format, written in Polish)_.
 - **Development Notes:** Technical notes and cross-platform troubleshooting logs are maintained in [`docs/notes.md`](./docs/notes.md) _(written in Polish)_.
+- **Game Rules & Controls:** Detailed rules and keybindings for implemented games are available in [`docs/games-rules.md`](./docs/games-rules.md) _(written in Polish)_.
 
 ## Getting Started (Build & Run)
 

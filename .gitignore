@@ -44,3 +44,6 @@
 *.log
 *.tmp
 *~
+
+# scores file
+/data/scores.csv

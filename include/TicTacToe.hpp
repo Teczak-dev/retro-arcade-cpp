@@ -11,6 +11,7 @@ public:
   TicTacToe();
   ~TicTacToe();
 
+  void Reset();
   void Reset(int size, GameMode selectedMode);
   bool MakeMove(int row, int col);
 
@@ -24,11 +25,14 @@ public:
 
 private:
   std::vector<std::vector<char>> board;
+  char currentPlayer = 'X';
+  char humanSymbol = 'X';
+
   int boardSize;
   int winLength;
 
-  GameMode mode = GameMode::PVC;
-  char currentPlayer = 'X';
-  MatchResult result = MatchResult::PLAYING;
   bool scoreSaved = false;
+
+  GameMode mode = GameMode::PVC;
+  MatchResult result = MatchResult::PLAYING;
 };

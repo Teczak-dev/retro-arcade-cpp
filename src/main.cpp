@@ -37,7 +37,9 @@ int main() {
     ClearBackground(BLACK);
 
     menuManager.displayMenu(mainMenu, scoreManager, ticTacToe);
-    if (DEBUGMODE && menuManager.getCurrentState() != STATE_SCORES)
+    if (DEBUGMODE && (menuManager.getCurrentState() != STATE_MENU &&
+                      menuManager.getCurrentState() != STATE_SCORES &&
+                      menuManager.getCurrentState() != STATE_TIC_TAC_TOE))
       DrawText(mousePosText.c_str(), 10, 10, 20, LIGHTGRAY);
 
     EndDrawing();

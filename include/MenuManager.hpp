@@ -3,6 +3,8 @@
 class MainMenu;
 class ScoreManager;
 
+class TicTacToe;
+
 enum GameState {
   STATE_MENU,
   STATE_TIC_TAC_TOE,
@@ -19,9 +21,14 @@ public:
 
   GameState getCurrentState() const;
   void setCurrentState(GameState state);
-  void updateMenu(MainMenu &instanceMainMenu);
+
+  void updateMenu(MainMenu &instanceMainMenu,
+                  ScoreManager &instanceScoreManager,
+                  TicTacToe &instanceTicTacToe);
+
   void displayMenu(MainMenu &instanceMainMenu,
-                   ScoreManager &instanceScoreManager) const;
+                   ScoreManager &instanceScoreManager,
+                   TicTacToe &instanceTicTacToe) const;
 
 private:
   GameState currentState;

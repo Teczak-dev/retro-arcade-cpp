@@ -1,6 +1,7 @@
 #include "MainMenu.hpp"
 #include "MenuManager.hpp"
 #include "ScoreManager.hpp"
+#include "TicTacToe.hpp"
 #include "raylib.h"
 #include <string>
 
@@ -16,13 +17,14 @@ int main() {
   MenuManager menuManager;
   ScoreManager scoreManager;
   MainMenu mainMenu;
+  TicTacToe ticTacToe;
 
   while (!WindowShouldClose()) {
     // UPDATE
     // float deltaTime = GetFrameTime();
     //
 
-    menuManager.updateMenu(mainMenu);
+    menuManager.updateMenu(mainMenu, scoreManager, ticTacToe);
 
     std::string mousePosText;
     if (DEBUGMODE) {
@@ -34,7 +36,7 @@ int main() {
     BeginDrawing();
     ClearBackground(BLACK);
 
-    menuManager.displayMenu(mainMenu, scoreManager);
+    menuManager.displayMenu(mainMenu, scoreManager, ticTacToe);
     if (DEBUGMODE && menuManager.getCurrentState() != STATE_SCORES)
       DrawText(mousePosText.c_str(), 10, 10, 20, LIGHTGRAY);
 

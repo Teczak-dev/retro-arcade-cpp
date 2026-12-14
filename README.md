@@ -11,7 +11,7 @@ Developed as an individual final project for the **Programming I** course (Compu
 - **Tic Tac Toe (`STATE_TIC_TAC_TOE`)** - local 1v1 and 1vCPU modes with configurable board size (`3x3` / `5x5`) _(completed)_.
 - **Minesweeper (`STATE_MINESWEEPER`)** - safe first-click mine generation, neighbor counting, and flood-fill reveal _(planned)_.
 - **Battleships (`STATE_BATTLESHIPS`)** - 1v1 (with turn-transition screen) and 1vBot modes with adjacent-cell hunting strategy _(planned)_.
-- **Mastermind (`STATE_MASTERMIND`)** - secret color-code deduction with exact and partial match evaluation _(planned)_.
+- **Mastermind (`STATE_MASTERMIND`)** - secret color-code deduction with exact and partial match evaluation _(in progress)_.
 
 ## Screenshots
 
